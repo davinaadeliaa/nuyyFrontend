@@ -85,10 +85,10 @@
                         </div>
 
                         <div class="d-flex justify-content-between mt-4">
-                            <a href="{{ route('products.index') }}" class="btn btn-secondary">
+                            <a href="{{ route('products.index') }}" class="btn btn-danger">
                                 <i class="bi bi-arrow-left"></i> Back
                             </a>
-                            <button type="submit" class="btn btn-primary">
+                            <button type="submit" class="btn btn-secondary">
                                 <i class="bi bi-save"></i> Save Product
                             </button>
                         </div>

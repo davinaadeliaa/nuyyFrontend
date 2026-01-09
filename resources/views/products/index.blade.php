@@ -9,7 +9,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h1 class="card-title mb-0">Daftar Products</h1>
-                        <a href="{{ route('products.create') }}" class="btn btn-primary">
+                        <a href="{{ route('products.create') }}" class="btn btn-secondary">
                             <i class="bi bi-plus-circle"></i> Create Product
                         </a>
                     </div>
@@ -30,10 +30,11 @@
 
                     @if (!empty($products))
                         <div class="table-responsive">
-                            <table class="table table-bordered table-striped table-hover">
-                                <thead class="table-dark">
+                            <table class="table table-bordered table-striped table-danger">
+                                <thead class="table-danger">
                                     <tr>
                                         <th>ID</th>
+                                        <th>Image</th>
                                         <th>Name</th>
                                         <th>Category</th>
                                         <th>Price</th>
@@ -47,6 +48,14 @@
                                     @foreach ($products as $product)
                                         <tr>
                                             <td>{{ $product['id'] ?? '' }}</td>
+                                            <td>
+                                                @if(!empty($product['image']))
+                                                 <img src="{{ $product['image'] }}" alt="Product Image" 
+                                                 style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px;">
+                                                 @else
+                                                 <span class="text-muted">No Image</span>
+                                                 @endif
+                                                </td>
                                             <td>{{ $product['name'] ?? '' }}</td>
                                             <td>
                                                 @if(isset($product['category']))
@@ -63,7 +72,7 @@
                                             <td>{{ isset($product['created_at']) ? date('d M Y', strtotime($product['created_at'])) : '' }}</td>
                                             <td>
                                                 <div class="btn-group gap-3" role="group">
-                                                    <a href="{{ route('products.edit', $product['id']) }}" class="btn btn-sm btn-warning">
+                                                    <a href="{{ route('products.edit', $product['id']) }}" class="btn btn-sm btn-secondary">
                                                         Edit
                                                     </a>
                                                     <form action="{{ route('products.destroy', $product['id']) }}" method="POST" class="d-inline" 

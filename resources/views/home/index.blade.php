@@ -10,7 +10,7 @@
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h1 class="card-title mb-0">Daftar Categories</h1>
-                        <a href="{{ route('categories.create') }}" class="btn btn-primary">
+                        <a href="{{ route('categories.create') }}" class="btn btn-secondary">
                             <i class="bi bi-plus-circle"></i> Create Category
                         </a>
                     </div>
@@ -31,8 +31,8 @@
 
                     @if (!empty($categories))
                         <div class="table-responsive">
-                            <table class="table table-bordered table-striped table-hover">
-                                <thead class="table-dark">
+                            <table class="table table-bordered table-striped table-danger">
+                                <thead class="table-danger">
                                     <tr>
                                         <th>ID</th>
                                         <th>Name</th>
@@ -55,7 +55,7 @@
                                             <td>
                                                 <div class="btn-group gap-2" role="group">
                                                     <a href="{{ route('categories.edit', $category['id']) }}"
-                                                       class="btn btn-sm btn-warning">
+                                                       class="btn btn-sm btn-secondary">
                                                         Edit
                                                     </a>
 
